@@ -1,0 +1,12 @@
+[project]
+name = "anomrca"
+version = "0.1.0"
+description = "Mikroservislerde ML tabanlı anomali tespiti ve kök neden analizi"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov=anomrca --cov=run_experiments --cov-report=term-missing"
+
+[tool.coverage.report]
+fail_under = 85

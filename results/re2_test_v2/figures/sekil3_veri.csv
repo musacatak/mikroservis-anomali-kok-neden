@@ -1,0 +1,10 @@
+dataset,detector,early,late,missed,on_time
+RE2-OB,iforest,0.4,0.333,0.067,0.2
+RE2-OB,lstm_ae,0.1,0.05,0.0,0.85
+RE2-OB,robust_z,0.1,0.017,0.0,0.883
+RE2-SS,iforest,0.55,0.167,0.067,0.217
+RE2-SS,lstm_ae,0.85,0.017,0.05,0.083
+RE2-SS,robust_z,0.65,0.033,0.0,0.317
+RE2-TT,iforest,0.717,0.167,0.033,0.083
+RE2-TT,lstm_ae,0.45,0.017,0.45,0.083
+RE2-TT,robust_z,0.617,0.1,0.083,0.2

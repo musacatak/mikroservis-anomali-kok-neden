@@ -1,0 +1,35 @@
+{
+  "detectors": [
+    "robust_z",
+    "iforest",
+    "lstm_ae"
+  ],
+  "rca_methods": [
+    "baro",
+    "baro_nz",
+    "nsigma",
+    "corr_pagerank",
+    "pc_pagerank",
+    "random"
+  ],
+  "train_seconds": 300,
+  "tolerance": 60.0,
+  "offsets": [
+    -60,
+    -30,
+    0,
+    30,
+    60,
+    120,
+    180
+  ],
+  "seed": 0,
+  "datasets": [
+    "RE2-OB",
+    "RE2-SS",
+    "RE2-TT"
+  ],
+  "split": "test",
+  "n_cases": 180,
+  "runtime_s": 162.9
+}

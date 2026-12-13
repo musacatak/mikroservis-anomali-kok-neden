@@ -1,0 +1,13 @@
+numpy
+pandas
+pyarrow
+scipy
+scikit-learn
+tabulate
+matplotlib
+torch  # CPU sürümü: --index-url https://download.pytorch.org/whl/cpu
+networkx
+causal-learn
+huggingface_hub
+pytest
+pytest-cov

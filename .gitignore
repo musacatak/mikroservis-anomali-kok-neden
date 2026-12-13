@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Ortam / gizli bilgiler
+.env
+*.key
+*.pem
+
+# Büyük veri ve model dosyaları
+data/raw/
+data/processed/
+*.parquet
+*.ckpt
+*.pt
+
+# Editör / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

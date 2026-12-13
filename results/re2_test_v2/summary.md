@@ -1,0 +1,200 @@
+# Deney özeti (180 vaka, bölüm: test)
+
+## Anomali tespiti (ilk alarm)
+
+|                        |   early |   on_time |   late |   missed |   median_delay_s |   n |
+|:-----------------------|--------:|----------:|-------:|---------:|-----------------:|----:|
+| ('RE2-OB', 'iforest')  |   0.4   |     0.2   |  0.333 |    0.067 |             81   |  60 |
+| ('RE2-OB', 'lstm_ae')  |   0.1   |     0.85  |  0.05  |    0     |             17   |  60 |
+| ('RE2-OB', 'robust_z') |   0.1   |     0.883 |  0.017 |    0     |             15   |  60 |
+| ('RE2-SS', 'iforest')  |   0.55  |     0.217 |  0.167 |    0.067 |             47   |  60 |
+| ('RE2-SS', 'lstm_ae')  |   0.85  |     0.083 |  0.017 |    0.05  |             20.5 |  60 |
+| ('RE2-SS', 'robust_z') |   0.65  |     0.317 |  0.033 |    0     |             18   |  60 |
+| ('RE2-TT', 'iforest')  |   0.717 |     0.083 |  0.167 |    0.033 |            109   |  60 |
+| ('RE2-TT', 'lstm_ae')  |   0.45  |     0.083 |  0.017 |    0.45  |             26   |  60 |
+| ('RE2-TT', 'robust_z') |   0.617 |     0.2   |  0.1   |    0.083 |             48   |  60 |
+
+## Kök neden analizi
+
+| dataset   | rca           | setting      |   n |   AC@1 |   AC@1_lo |   AC@1_hi |   AC@3 |   Avg@5 |
+|:----------|:--------------|:-------------|----:|-------:|----------:|----------:|-------:|--------:|
+| RE2-OB    | baro          | e2e_iforest  |  60 |  0.2   |     0.116 |     0.3   |  0.733 |   0.603 |
+| RE2-OB    | baro          | e2e_lstm_ae  |  60 |  0.3   |     0.183 |     0.417 |  0.883 |   0.77  |
+| RE2-OB    | baro          | e2e_robust_z |  60 |  0.267 |     0.167 |     0.383 |  0.867 |   0.75  |
+| RE2-OB    | baro          | offset+0     |  60 |  0.167 |     0.067 |     0.267 |  0.883 |   0.73  |
+| RE2-OB    | baro          | offset+120   |  60 |  0.267 |     0.167 |     0.383 |  0.85  |   0.743 |
+| RE2-OB    | baro          | offset+180   |  60 |  0.067 |     0.017 |     0.133 |  0.25  |   0.23  |
+| RE2-OB    | baro          | offset+30    |  60 |  0.4   |     0.267 |     0.517 |  0.9   |   0.8   |
+| RE2-OB    | baro          | offset+60    |  60 |  0.3   |     0.2   |     0.417 |  0.867 |   0.757 |
+| RE2-OB    | baro          | offset-30    |  60 |  0.167 |     0.083 |     0.267 |  0.883 |   0.73  |
+| RE2-OB    | baro          | offset-60    |  60 |  0.167 |     0.083 |     0.267 |  0.883 |   0.727 |
+| RE2-OB    | baro_nz       | e2e_iforest  |  60 |  0.55  |     0.417 |     0.683 |  0.717 |   0.68  |
+| RE2-OB    | baro_nz       | e2e_lstm_ae  |  60 |  0.7   |     0.583 |     0.817 |  0.917 |   0.87  |
+| RE2-OB    | baro_nz       | e2e_robust_z |  60 |  0.717 |     0.6   |     0.817 |  0.917 |   0.873 |
+| RE2-OB    | baro_nz       | offset+0     |  60 |  0.717 |     0.6   |     0.817 |  0.917 |   0.877 |
+| RE2-OB    | baro_nz       | offset+120   |  60 |  0.717 |     0.6   |     0.833 |  0.917 |   0.87  |
+| RE2-OB    | baro_nz       | offset+180   |  60 |  0.133 |     0.05  |     0.217 |  0.25  |   0.25  |
+| RE2-OB    | baro_nz       | offset+30    |  60 |  0.733 |     0.617 |     0.833 |  0.917 |   0.877 |
+| RE2-OB    | baro_nz       | offset+60    |  60 |  0.717 |     0.6   |     0.833 |  0.917 |   0.877 |
+| RE2-OB    | baro_nz       | offset-30    |  60 |  0.7   |     0.583 |     0.8   |  0.917 |   0.873 |
+| RE2-OB    | baro_nz       | offset-60    |  60 |  0.717 |     0.6   |     0.833 |  0.917 |   0.877 |
+| RE2-OB    | corr_pagerank | e2e_iforest  |  60 |  0.567 |     0.433 |     0.7   |  0.733 |   0.707 |
+| RE2-OB    | corr_pagerank | e2e_lstm_ae  |  60 |  0.7   |     0.583 |     0.817 |  0.9   |   0.877 |
+| RE2-OB    | corr_pagerank | e2e_robust_z |  60 |  0.717 |     0.6   |     0.817 |  0.9   |   0.873 |
+| RE2-OB    | corr_pagerank | offset+0     |  60 |  0.717 |     0.6   |     0.817 |  0.883 |   0.863 |
+| RE2-OB    | corr_pagerank | offset+120   |  60 |  0.717 |     0.6   |     0.833 |  0.883 |   0.853 |
+| RE2-OB    | corr_pagerank | offset+180   |  60 |  0.15  |     0.067 |     0.25  |  0.3   |   0.303 |
+| RE2-OB    | corr_pagerank | offset+30    |  60 |  0.733 |     0.617 |     0.833 |  0.9   |   0.88  |
+| RE2-OB    | corr_pagerank | offset+60    |  60 |  0.7   |     0.583 |     0.817 |  0.883 |   0.863 |
+| RE2-OB    | corr_pagerank | offset-30    |  60 |  0.7   |     0.583 |     0.8   |  0.9   |   0.87  |
+| RE2-OB    | corr_pagerank | offset-60    |  60 |  0.717 |     0.6   |     0.833 |  0.917 |   0.887 |
+| RE2-OB    | nsigma        | e2e_iforest  |  60 |  0.4   |     0.283 |     0.533 |  0.517 |   0.533 |
+| RE2-OB    | nsigma        | e2e_lstm_ae  |  60 |  0.633 |     0.5   |     0.75  |  0.867 |   0.82  |
+| RE2-OB    | nsigma        | e2e_robust_z |  60 |  0.633 |     0.517 |     0.75  |  0.883 |   0.833 |
+| RE2-OB    | nsigma        | offset+0     |  60 |  0.767 |     0.667 |     0.867 |  0.933 |   0.897 |
+| RE2-OB    | nsigma        | offset+120   |  60 |  0.033 |     0     |     0.083 |  0.15  |   0.167 |
+| RE2-OB    | nsigma        | offset+180   |  60 |  0.05  |     0     |     0.117 |  0.15  |   0.147 |
+| RE2-OB    | nsigma        | offset+30    |  60 |  0.35  |     0.233 |     0.467 |  0.75  |   0.703 |
+| RE2-OB    | nsigma        | offset+60    |  60 |  0.083 |     0.017 |     0.167 |  0.367 |   0.383 |
+| RE2-OB    | nsigma        | offset-30    |  60 |  0.8   |     0.7   |     0.9   |  0.933 |   0.907 |
+| RE2-OB    | nsigma        | offset-60    |  60 |  0.8   |     0.7   |     0.9   |  0.933 |   0.907 |
+| RE2-OB    | pc_pagerank   | e2e_iforest  |  60 |  0.367 |     0.25  |     0.483 |  0.667 |   0.627 |
+| RE2-OB    | pc_pagerank   | e2e_lstm_ae  |  60 |  0.55  |     0.433 |     0.683 |  0.867 |   0.807 |
+| RE2-OB    | pc_pagerank   | e2e_robust_z |  60 |  0.55  |     0.417 |     0.683 |  0.833 |   0.8   |
+| RE2-OB    | pc_pagerank   | offset+0     |  60 |  0.5   |     0.383 |     0.633 |  0.833 |   0.773 |
+| RE2-OB    | pc_pagerank   | offset+120   |  60 |  0.6   |     0.483 |     0.717 |  0.783 |   0.777 |
+| RE2-OB    | pc_pagerank   | offset+180   |  60 |  0.167 |     0.083 |     0.267 |  0.3   |   0.33  |
+| RE2-OB    | pc_pagerank   | offset+30    |  60 |  0.517 |     0.4   |     0.65  |  0.867 |   0.82  |
+| RE2-OB    | pc_pagerank   | offset+60    |  60 |  0.617 |     0.5   |     0.733 |  0.883 |   0.843 |
+| RE2-OB    | pc_pagerank   | offset-30    |  60 |  0.533 |     0.4   |     0.65  |  0.75  |   0.737 |
+| RE2-OB    | pc_pagerank   | offset-60    |  60 |  0.55  |     0.417 |     0.667 |  0.867 |   0.803 |
+| RE2-OB    | random        | e2e_iforest  |  60 |  0.117 |     0.05  |     0.2   |  0.2   |   0.223 |
+| RE2-OB    | random        | e2e_lstm_ae  |  60 |  0.117 |     0.05  |     0.2   |  0.2   |   0.23  |
+| RE2-OB    | random        | e2e_robust_z |  60 |  0.117 |     0.05  |     0.2   |  0.2   |   0.23  |
+| RE2-OB    | random        | offset+0     |  60 |  0.117 |     0.05  |     0.2   |  0.2   |   0.23  |
+| RE2-OB    | random        | offset+120   |  60 |  0.117 |     0.05  |     0.2   |  0.2   |   0.23  |
+| RE2-OB    | random        | offset+180   |  60 |  0.117 |     0.05  |     0.2   |  0.2   |   0.23  |
+| RE2-OB    | random        | offset+30    |  60 |  0.117 |     0.05  |     0.2   |  0.2   |   0.23  |
+| RE2-OB    | random        | offset+60    |  60 |  0.117 |     0.05  |     0.2   |  0.2   |   0.23  |
+| RE2-OB    | random        | offset-30    |  60 |  0.117 |     0.05  |     0.2   |  0.2   |   0.23  |
+| RE2-OB    | random        | offset-60    |  60 |  0.117 |     0.05  |     0.2   |  0.2   |   0.23  |
+| RE2-SS    | baro          | e2e_iforest  |  60 |  0.117 |     0.05  |     0.2   |  0.833 |   0.683 |
+| RE2-SS    | baro          | e2e_lstm_ae  |  60 |  0.167 |     0.083 |     0.267 |  0.917 |   0.743 |
+| RE2-SS    | baro          | e2e_robust_z |  60 |  0.167 |     0.083 |     0.267 |  0.95  |   0.773 |
+| RE2-SS    | baro          | offset+0     |  60 |  0.05  |     0     |     0.117 |  0.983 |   0.78  |
+| RE2-SS    | baro          | offset+120   |  60 |  0.15  |     0.067 |     0.25  |  0.983 |   0.79  |
+| RE2-SS    | baro          | offset+180   |  60 |  0     |     0     |     0     |  0.383 |   0.333 |
+| RE2-SS    | baro          | offset+30    |  60 |  0.167 |     0.083 |     0.267 |  0.983 |   0.803 |
+| RE2-SS    | baro          | offset+60    |  60 |  0.167 |     0.083 |     0.267 |  0.983 |   0.793 |
+| RE2-SS    | baro          | offset-30    |  60 |  0.05  |     0     |     0.117 |  0.967 |   0.77  |
+| RE2-SS    | baro          | offset-60    |  60 |  0.083 |     0.017 |     0.167 |  0.95  |   0.77  |
+| RE2-SS    | baro_nz       | e2e_iforest  |  60 |  0.733 |     0.617 |     0.833 |  0.867 |   0.833 |
+| RE2-SS    | baro_nz       | e2e_lstm_ae  |  60 |  0.75  |     0.633 |     0.85  |  0.933 |   0.9   |
+| RE2-SS    | baro_nz       | e2e_robust_z |  60 |  0.8   |     0.7   |     0.9   |  0.967 |   0.937 |
+| RE2-SS    | baro_nz       | offset+0     |  60 |  0.85  |     0.75  |     0.933 |  1     |   0.967 |
+| RE2-SS    | baro_nz       | offset+120   |  60 |  0.833 |     0.733 |     0.917 |  0.983 |   0.96  |
+| RE2-SS    | baro_nz       | offset+180   |  60 |  0.217 |     0.117 |     0.317 |  0.45  |   0.407 |
+| RE2-SS    | baro_nz       | offset+30    |  60 |  0.867 |     0.767 |     0.95  |  1     |   0.97  |
+| RE2-SS    | baro_nz       | offset+60    |  60 |  0.833 |     0.733 |     0.917 |  0.983 |   0.96  |
+| RE2-SS    | baro_nz       | offset-30    |  60 |  0.833 |     0.733 |     0.917 |  0.983 |   0.957 |
+| RE2-SS    | baro_nz       | offset-60    |  60 |  0.833 |     0.733 |     0.917 |  0.983 |   0.953 |
+| RE2-SS    | corr_pagerank | e2e_iforest  |  60 |  0.717 |     0.6   |     0.817 |  0.867 |   0.833 |
+| RE2-SS    | corr_pagerank | e2e_lstm_ae  |  60 |  0.75  |     0.633 |     0.85  |  0.95  |   0.903 |
+| RE2-SS    | corr_pagerank | e2e_robust_z |  60 |  0.783 |     0.683 |     0.883 |  0.983 |   0.943 |
+| RE2-SS    | corr_pagerank | offset+0     |  60 |  0.85  |     0.75  |     0.933 |  1     |   0.97  |
+| RE2-SS    | corr_pagerank | offset+120   |  60 |  0.833 |     0.733 |     0.917 |  0.983 |   0.953 |
+| RE2-SS    | corr_pagerank | offset+180   |  60 |  0.183 |     0.1   |     0.283 |  0.467 |   0.44  |
+| RE2-SS    | corr_pagerank | offset+30    |  60 |  0.867 |     0.767 |     0.95  |  0.983 |   0.96  |
+| RE2-SS    | corr_pagerank | offset+60    |  60 |  0.85  |     0.75  |     0.933 |  0.983 |   0.95  |
+| RE2-SS    | corr_pagerank | offset-30    |  60 |  0.833 |     0.733 |     0.917 |  1     |   0.96  |
+| RE2-SS    | corr_pagerank | offset-60    |  60 |  0.833 |     0.733 |     0.917 |  1     |   0.957 |
+| RE2-SS    | nsigma        | e2e_iforest  |  60 |  0.583 |     0.467 |     0.7   |  0.8   |   0.763 |
+| RE2-SS    | nsigma        | e2e_lstm_ae  |  60 |  0.733 |     0.617 |     0.833 |  0.95  |   0.897 |
+| RE2-SS    | nsigma        | e2e_robust_z |  60 |  0.75  |     0.633 |     0.85  |  0.95  |   0.917 |
+| RE2-SS    | nsigma        | offset+0     |  60 |  0.883 |     0.8   |     0.95  |  0.983 |   0.967 |
+| RE2-SS    | nsigma        | offset+120   |  60 |  0.167 |     0.083 |     0.267 |  0.383 |   0.423 |
+| RE2-SS    | nsigma        | offset+180   |  60 |  0.05  |     0     |     0.117 |  0.317 |   0.3   |
+| RE2-SS    | nsigma        | offset+30    |  60 |  0.4   |     0.283 |     0.533 |  0.767 |   0.717 |
+| RE2-SS    | nsigma        | offset+60    |  60 |  0.267 |     0.167 |     0.383 |  0.567 |   0.56  |
+| RE2-SS    | nsigma        | offset-30    |  60 |  0.883 |     0.8   |     0.95  |  0.983 |   0.967 |
+| RE2-SS    | nsigma        | offset-60    |  60 |  0.883 |     0.8   |     0.95  |  0.967 |   0.96  |
+| RE2-SS    | pc_pagerank   | e2e_iforest  |  60 |  0.617 |     0.483 |     0.75  |  0.85  |   0.8   |
+| RE2-SS    | pc_pagerank   | e2e_lstm_ae  |  60 |  0.667 |     0.55  |     0.783 |  0.917 |   0.863 |
+| RE2-SS    | pc_pagerank   | e2e_robust_z |  60 |  0.7   |     0.583 |     0.817 |  0.917 |   0.897 |
+| RE2-SS    | pc_pagerank   | offset+0     |  60 |  0.667 |     0.55  |     0.783 |  0.95  |   0.893 |
+| RE2-SS    | pc_pagerank   | offset+120   |  60 |  0.7   |     0.583 |     0.8   |  0.967 |   0.91  |
+| RE2-SS    | pc_pagerank   | offset+180   |  60 |  0.25  |     0.15  |     0.367 |  0.417 |   0.46  |
+| RE2-SS    | pc_pagerank   | offset+30    |  60 |  0.733 |     0.617 |     0.85  |  0.967 |   0.91  |
+| RE2-SS    | pc_pagerank   | offset+60    |  60 |  0.683 |     0.55  |     0.8   |  0.95  |   0.9   |
+| RE2-SS    | pc_pagerank   | offset-30    |  60 |  0.75  |     0.65  |     0.867 |  0.95  |   0.91  |
+| RE2-SS    | pc_pagerank   | offset-60    |  60 |  0.65  |     0.517 |     0.767 |  0.967 |   0.897 |
+| RE2-SS    | random        | e2e_iforest  |  60 |  0.1   |     0.033 |     0.183 |  0.3   |   0.273 |
+| RE2-SS    | random        | e2e_lstm_ae  |  60 |  0.1   |     0.033 |     0.183 |  0.3   |   0.28  |
+| RE2-SS    | random        | e2e_robust_z |  60 |  0.1   |     0.033 |     0.183 |  0.3   |   0.29  |
+| RE2-SS    | random        | offset+0     |  60 |  0.1   |     0.033 |     0.183 |  0.3   |   0.29  |
+| RE2-SS    | random        | offset+120   |  60 |  0.1   |     0.033 |     0.183 |  0.3   |   0.29  |
+| RE2-SS    | random        | offset+180   |  60 |  0.1   |     0.033 |     0.183 |  0.3   |   0.29  |
+| RE2-SS    | random        | offset+30    |  60 |  0.1   |     0.033 |     0.183 |  0.3   |   0.29  |
+| RE2-SS    | random        | offset+60    |  60 |  0.1   |     0.033 |     0.183 |  0.3   |   0.29  |
+| RE2-SS    | random        | offset-30    |  60 |  0.1   |     0.033 |     0.183 |  0.3   |   0.29  |
+| RE2-SS    | random        | offset-60    |  60 |  0.1   |     0.033 |     0.183 |  0.3   |   0.29  |
+| RE2-TT    | baro          | e2e_iforest  |  60 |  0.35  |     0.233 |     0.467 |  0.75  |   0.663 |
+| RE2-TT    | baro          | e2e_lstm_ae  |  60 |  0.183 |     0.083 |     0.283 |  0.4   |   0.367 |
+| RE2-TT    | baro          | e2e_robust_z |  60 |  0.417 |     0.3   |     0.533 |  0.717 |   0.65  |
+| RE2-TT    | baro          | offset+0     |  60 |  0.45  |     0.333 |     0.583 |  0.833 |   0.75  |
+| RE2-TT    | baro          | offset+120   |  60 |  0.4   |     0.283 |     0.533 |  0.783 |   0.707 |
+| RE2-TT    | baro          | offset+180   |  60 |  0.067 |     0.017 |     0.133 |  0.067 |   0.097 |
+| RE2-TT    | baro          | offset+30    |  60 |  0.4   |     0.283 |     0.517 |  0.833 |   0.737 |
+| RE2-TT    | baro          | offset+60    |  60 |  0.433 |     0.317 |     0.55  |  0.817 |   0.723 |
+| RE2-TT    | baro          | offset-30    |  60 |  0.4   |     0.283 |     0.517 |  0.833 |   0.737 |
+| RE2-TT    | baro          | offset-60    |  60 |  0.433 |     0.3   |     0.55  |  0.767 |   0.707 |
+| RE2-TT    | baro_nz       | e2e_iforest  |  60 |  0.35  |     0.233 |     0.467 |  0.75  |   0.663 |
+| RE2-TT    | baro_nz       | e2e_lstm_ae  |  60 |  0.183 |     0.083 |     0.283 |  0.4   |   0.367 |
+| RE2-TT    | baro_nz       | e2e_robust_z |  60 |  0.417 |     0.3   |     0.533 |  0.717 |   0.65  |
+| RE2-TT    | baro_nz       | offset+0     |  60 |  0.45  |     0.333 |     0.583 |  0.833 |   0.75  |
+| RE2-TT    | baro_nz       | offset+120   |  60 |  0.4   |     0.283 |     0.533 |  0.783 |   0.707 |
+| RE2-TT    | baro_nz       | offset+180   |  60 |  0.067 |     0.017 |     0.133 |  0.067 |   0.097 |
+| RE2-TT    | baro_nz       | offset+30    |  60 |  0.4   |     0.283 |     0.517 |  0.833 |   0.737 |
+| RE2-TT    | baro_nz       | offset+60    |  60 |  0.433 |     0.317 |     0.55  |  0.817 |   0.723 |
+| RE2-TT    | baro_nz       | offset-30    |  60 |  0.4   |     0.283 |     0.517 |  0.833 |   0.737 |
+| RE2-TT    | baro_nz       | offset-60    |  60 |  0.433 |     0.3   |     0.55  |  0.767 |   0.707 |
+| RE2-TT    | corr_pagerank | e2e_iforest  |  60 |  0.35  |     0.233 |     0.467 |  0.717 |   0.65  |
+| RE2-TT    | corr_pagerank | e2e_lstm_ae  |  60 |  0.2   |     0.1   |     0.3   |  0.4   |   0.37  |
+| RE2-TT    | corr_pagerank | e2e_robust_z |  60 |  0.417 |     0.3   |     0.533 |  0.717 |   0.677 |
+| RE2-TT    | corr_pagerank | offset+0     |  60 |  0.467 |     0.333 |     0.6   |  0.75  |   0.7   |
+| RE2-TT    | corr_pagerank | offset+120   |  60 |  0.383 |     0.267 |     0.517 |  0.683 |   0.633 |
+| RE2-TT    | corr_pagerank | offset+180   |  60 |  0.05  |     0     |     0.117 |  0.083 |   0.083 |
+| RE2-TT    | corr_pagerank | offset+30    |  60 |  0.367 |     0.25  |     0.483 |  0.733 |   0.673 |
+| RE2-TT    | corr_pagerank | offset+60    |  60 |  0.433 |     0.317 |     0.55  |  0.633 |   0.6   |
+| RE2-TT    | corr_pagerank | offset-30    |  60 |  0.4   |     0.283 |     0.517 |  0.8   |   0.72  |
+| RE2-TT    | corr_pagerank | offset-60    |  60 |  0.433 |     0.3   |     0.55  |  0.783 |   0.727 |
+| RE2-TT    | nsigma        | e2e_iforest  |  60 |  0.367 |     0.25  |     0.5   |  0.583 |   0.543 |
+| RE2-TT    | nsigma        | e2e_lstm_ae  |  60 |  0.133 |     0.05  |     0.233 |  0.367 |   0.327 |
+| RE2-TT    | nsigma        | e2e_robust_z |  60 |  0.267 |     0.167 |     0.383 |  0.55  |   0.5   |
+| RE2-TT    | nsigma        | offset+0     |  60 |  0.5   |     0.383 |     0.617 |  0.833 |   0.77  |
+| RE2-TT    | nsigma        | offset+120   |  60 |  0     |     0     |     0     |  0.017 |   0.017 |
+| RE2-TT    | nsigma        | offset+180   |  60 |  0     |     0     |     0     |  0.017 |   0.01  |
+| RE2-TT    | nsigma        | offset+30    |  60 |  0.117 |     0.033 |     0.2   |  0.333 |   0.313 |
+| RE2-TT    | nsigma        | offset+60    |  60 |  0.05  |     0     |     0.117 |  0.067 |   0.073 |
+| RE2-TT    | nsigma        | offset-30    |  60 |  0.5   |     0.383 |     0.617 |  0.85  |   0.77  |
+| RE2-TT    | nsigma        | offset-60    |  60 |  0.533 |     0.417 |     0.65  |  0.833 |   0.77  |
+| RE2-TT    | pc_pagerank   | e2e_iforest  |  60 |  0.3   |     0.183 |     0.417 |  0.45  |   0.447 |
+| RE2-TT    | pc_pagerank   | e2e_lstm_ae  |  60 |  0.15  |     0.067 |     0.233 |  0.3   |   0.273 |
+| RE2-TT    | pc_pagerank   | e2e_robust_z |  60 |  0.35  |     0.233 |     0.467 |  0.517 |   0.507 |
+| RE2-TT    | pc_pagerank   | offset+0     |  60 |  0.3   |     0.183 |     0.417 |  0.633 |   0.567 |
+| RE2-TT    | pc_pagerank   | offset+120   |  60 |  0.25  |     0.15  |     0.35  |  0.433 |   0.427 |
+| RE2-TT    | pc_pagerank   | offset+180   |  60 |  0.083 |     0.017 |     0.15  |  0.083 |   0.087 |
+| RE2-TT    | pc_pagerank   | offset+30    |  60 |  0.3   |     0.183 |     0.417 |  0.6   |   0.533 |
+| RE2-TT    | pc_pagerank   | offset+60    |  60 |  0.283 |     0.167 |     0.4   |  0.55  |   0.51  |
+| RE2-TT    | pc_pagerank   | offset-30    |  60 |  0.3   |     0.183 |     0.417 |  0.6   |   0.553 |
+| RE2-TT    | pc_pagerank   | offset-60    |  60 |  0.317 |     0.2   |     0.433 |  0.633 |   0.567 |
+| RE2-TT    | random        | e2e_iforest  |  60 |  0.05  |     0     |     0.117 |  0.067 |   0.07  |
+| RE2-TT    | random        | e2e_lstm_ae  |  60 |  0.017 |     0     |     0.05  |  0.033 |   0.03  |
+| RE2-TT    | random        | e2e_robust_z |  60 |  0.033 |     0     |     0.083 |  0.067 |   0.063 |
+| RE2-TT    | random        | offset+0     |  60 |  0.05  |     0     |     0.117 |  0.083 |   0.08  |
+| RE2-TT    | random        | offset+120   |  60 |  0.05  |     0     |     0.117 |  0.083 |   0.08  |
+| RE2-TT    | random        | offset+180   |  60 |  0.05  |     0     |     0.117 |  0.083 |   0.08  |
+| RE2-TT    | random        | offset+30    |  60 |  0.05  |     0     |     0.117 |  0.083 |   0.08  |
+| RE2-TT    | random        | offset+60    |  60 |  0.05  |     0     |     0.117 |  0.083 |   0.08  |
+| RE2-TT    | random        | offset-30    |  60 |  0.05  |     0     |     0.117 |  0.083 |   0.08  |
+| RE2-TT    | random        | offset-60    |  60 |  0.05  |     0     |     0.117 |  0.083 |   0.08  |

@@ -1,0 +1,6 @@
+rca,Oracle,Robust z,LSTM-AE,IForest
+baro,0.222,0.283,0.217,0.222
+corr_pagerank,0.678,0.639,0.55,0.544
+pc_pagerank,0.489,0.533,0.456,0.428
+nsigma,0.717,0.55,0.5,0.45
+baro_nz,0.672,0.644,0.544,0.544
